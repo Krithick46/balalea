@@ -1,0 +1,203 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: $color-white;
+  border-bottom: 1px solid $color-border;
+}
+
+.inner {
+  @include container;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.logoText {
+  font-family: $font-serif;
+  font-size: 27px;
+  font-weight: 600;
+  color: $color-green-1;
+  letter-spacing: 0.3px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-shrink: 0;
+}
+
+.navLink {
+  font-size: 15px;
+  font-weight: 600;
+  color: #28403d;
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.15s;
+
+  &:hover,
+  &.active {
+    color: $color-green-1;
+  }
+}
+
+.navIcon {
+  font-size: 10px;
+}
+
+.searchWrap {
+  display: flex;
+  align-items: center;
+  background: $color-bg-soft;
+  border-radius: $radius-pill;
+  padding: 5px 5px 5px 18px;
+  flex: 1;
+  min-width: 90px;
+  max-width: 220px;
+  margin-left: auto;
+}
+
+.searchInput {
+  border: none;
+  background: transparent;
+  outline: none;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  font-size: 14px;
+  color: $color-text;
+}
+
+.searchBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: $color-green-4;
+  color: $color-white;
+  @include flex-center;
+  flex-shrink: 0;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  i {
+    font-size: 14px;
+  }
+
+  &:hover {
+    background: #5d9178;
+  }
+}
+
+.contactBtn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: $color-dark-2;
+  color: $color-white;
+  border-radius: $radius-pill;
+  padding: 8px 18px 8px 8px;
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  white-space: nowrap;
+
+  &:hover {
+    opacity: 0.88;
+  }
+}
+
+.contactIcon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #2d5a55;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  i {
+    font-size: 10px;
+  }
+}
+
+.burger {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: $color-dark;
+  cursor: pointer;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+@include respond-to(lg) {
+  .searchWrap {
+    display: none;
+  }
+}
+
+@include respond-to(md) {
+  .nav {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: $color-white;
+    border-top: 1px solid $color-border;
+    padding: 12px 0;
+    box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.12);
+
+    &.navOpen {
+      display: flex;
+    }
+  }
+
+  .navLink {
+    padding: 12px 24px;
+    width: 100%;
+  }
+
+  .burger {
+    display: flex;
+  }
+
+  .contactBtn {
+    display: none;
+  }
+
+  .inner {
+    position: relative;
+  }
+}
+
+@include respond-to(sm) {
+  .logoText {
+    font-size: 22px;
+  }
+}

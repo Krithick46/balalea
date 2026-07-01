@@ -1,0 +1,80 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.section {
+  background: $color-sage;
+}
+
+.inner {
+  @include container;
+  padding-top: 54px;
+  padding-bottom: 54px;
+}
+
+.header {
+  @include flex-between;
+  margin-bottom: 30px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.heading {
+  font-size: 28px;
+  font-weight: 800;
+  color: $color-white;
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background: $color-white;
+  border-radius: $radius-md;
+  padding: 14px;
+  cursor: pointer;
+  transition: transform 0.18s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.imgWrap {
+  background: $color-bg-card;
+  border-radius: 10px;
+  height: 200px;
+  @include flex-center;
+  overflow: hidden;
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 20px;
+}
+
+.name {
+  padding: 14px 4px 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: $color-dark;
+  margin: 0;
+}
+
+@include respond-to(lg) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@include respond-to(sm) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+}

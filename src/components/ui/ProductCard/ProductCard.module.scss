@@ -1,0 +1,56 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.card {
+  background: $color-bg-card;
+  border-radius: $radius-md;
+  padding: 14px;
+  cursor: pointer;
+  text-align: left;
+  @include card-hover;
+}
+
+.imgWrap {
+  position: relative;
+  background: $color-white;
+  border-radius: 10px;
+  height: 210px;
+  @include flex-center;
+  overflow: hidden;
+}
+
+.tall .imgWrap {
+  height: 230px;
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: $color-dark-2;
+  color: $color-white;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 20px;
+  z-index: 2;
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 24px;
+}
+
+.tall .img {
+  padding: 26px;
+}
+
+.name {
+  padding: 14px 4px 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: $color-dark;
+  margin: 0;
+}

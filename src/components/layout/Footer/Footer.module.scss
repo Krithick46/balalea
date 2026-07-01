@@ -1,0 +1,126 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.footer {
+  border-top: 1px solid $color-border;
+}
+
+.inner {
+  @include container;
+  padding-top: 54px;
+  padding-bottom: 54px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px;
+}
+
+.contact {
+  text-align: right;
+}
+
+.brand {
+  text-align: center;
+}
+
+.utility {
+  text-align: left;
+}
+
+.colTitle {
+  font-size: 18px;
+  font-weight: 800;
+  color: $color-dark;
+  margin: 0 0 18px;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 700;
+  color: $color-dark;
+  margin: 0 0 3px;
+}
+
+.value {
+  font-size: 13px;
+  color: $color-muted;
+  margin: 0 0 14px;
+}
+
+.logoRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.logoText {
+  font-family: $font-serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: $color-green-1;
+}
+
+.tagline {
+  font-size: 13px;
+  color: $color-muted;
+  line-height: 1.7;
+  margin: 0 0 18px;
+}
+
+.socials {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.socialLink {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: $color-bg-soft;
+  color: $color-dark;
+  @include flex-center;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+
+  &:hover {
+    background: $color-green-1;
+    color: $color-white;
+  }
+}
+
+.utilList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.utilLink {
+  font-size: 13px;
+  color: $color-muted;
+  cursor: pointer;
+  transition: color 0.15s;
+
+  &:hover {
+    color: $color-green-1;
+  }
+}
+
+@include respond-to(md) {
+  .inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .contact,
+  .utility {
+    text-align: center;
+  }
+
+  .utilList {
+    align-items: center;
+  }
+}

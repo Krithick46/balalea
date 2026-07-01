@@ -1,0 +1,17 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.section {
+  background: $color-white;
+}
+
+.inner {
+  @include container;
+  padding-bottom: 60px;
+}
+
+.banner {
+  width: 100%;
+  border-radius: $radius-lg;
+  display: block;
+}

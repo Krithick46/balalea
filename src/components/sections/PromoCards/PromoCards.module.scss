@@ -1,0 +1,70 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.section {
+  @include container;
+  transform: translateY(-38px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.card {
+  background: #f3f3f1;
+  border-radius: $radius-lg;
+  padding: 30px 34px;
+  display: flex;
+  align-items: center;
+  min-height: 118px;
+}
+
+.cardWithImg {
+  justify-content: space-between;
+  gap: 16px;
+  overflow: hidden;
+}
+
+.label {
+  font-family: $font-script;
+  font-size: 24px;
+  line-height: 1;
+  color: $color-green-2;
+  margin: 0 0 4px;
+}
+
+.title {
+  font-size: 19px;
+  font-weight: 700;
+  max-width: 230px;
+  line-height: 1.25;
+  margin: 0;
+  color: $color-dark;
+}
+
+.promoImg {
+  width: 130px;
+  height: 108px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+@include respond-to(md) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    transform: translateY(-20px);
+  }
+}
+
+@include respond-to(sm) {
+  .promoImg {
+    width: 90px;
+    height: 80px;
+  }
+}

@@ -1,0 +1,39 @@
+@use '../../../styles/variables' as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: $radius-pill;
+  padding: 13px 30px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  font-family: $font-body;
+  transition: opacity 0.15s, transform 0.15s;
+
+  &:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.dark {
+  background: $color-dark-2;
+  color: $color-white;
+}
+
+.green {
+  background: $color-green-4;
+  color: $color-white;
+}
+
+.yellow {
+  background: $color-yellow;
+  color: $color-dark;
+}

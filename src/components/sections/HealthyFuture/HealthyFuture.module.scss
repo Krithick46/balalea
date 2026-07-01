@@ -1,0 +1,74 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.section {
+  background: $color-white;
+}
+
+.inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 74px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.script {
+  font-family: $font-script;
+  font-size: 28px;
+  color: $color-green-2;
+  line-height: 1;
+  margin: 0 0 2px;
+}
+
+.heading {
+  font-size: 32px;
+  font-weight: 800;
+  color: $color-dark;
+  margin: 0 0 28px;
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  text-align: left;
+  max-width: 560px;
+  width: 100%;
+}
+
+.point {
+  padding-bottom: 22px;
+  border-bottom: 1px solid $color-border;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+.ptTitle {
+  font-weight: 700;
+  color: $color-dark;
+  font-size: 16px;
+  margin: 0 0 6px;
+}
+
+.ptText {
+  font-size: 14px;
+  color: $color-muted;
+  line-height: 1.7;
+  margin: 0;
+}
+
+@include respond-to(md) {
+  .heading {
+    font-size: 26px;
+  }
+
+  .inner {
+    padding: 52px 24px;
+  }
+}
